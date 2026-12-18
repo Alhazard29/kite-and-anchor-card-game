@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kite &amp; Anchor — Duel for the Sky Harbour</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="skyline"></div>
+</div>
+
+<main id="app">
+  <!-- Title screen -->
+  <section id="title-screen" class="screen">
+    <div class="title-kites" aria-hidden="true"><span class="tk coral">▲</span><span class="tk gold">◆</span><span class="tk violet">■</span><span class="tk teal">●</span></div>
+    <h1>KITE <span class="amp">&amp;</span> ANCHOR</h1>
+    <p class="tagline">Duel for the Sky Harbour — outfly Captain Vex across three masts.</p>
+    <div class="suit-legend" id="title-legend"></div>
+    <p class="howto">Play cards into the <b>West Mast</b>, <b>Harbour Bell</b> and <b>East Mast</b>.
+      Each clash, the stronger lane deals its margin as damage. Pairs resonate <b>+2</b>, triples <b>+5</b>,
+      three suits make a <b>Full Sky +3</b>, and every suit counters the next <b>+2</b>.
+      Vex's hand is face-up and her intent is telegraphed — read her, then counter her.</p>
+    <div class="difficulty-row" id="difficulty-row"></div>
+    <button id="start-btn" class="big-btn">⚑ &nbsp;Raise the sails — Start duel</button>
+    <p class="keys-hint">Mouse: click a card, then a lane &nbsp;·&nbsp; Keys: <b>1–6</b> pick card, <b>A S D</b> play to lane, <b>Space</b> end turn, <b>M</b> mute</p>
+  </section>
+
+  <!-- Duel table -->
+  <section id="table-screen" class="screen hidden">
+    <header id="vex-bar" class="captain-bar rival">
+      <div class="captain-id"><span class="avatar vex-avatar">V</span>
+        <div><div class="captain-name">Captain Vex</div><div class="intent" id="vex-intent"></div></div>
+      </div>
+      <div class="vex-hand" id="vex-hand" title="Vex's hand is face-up"></div>
+      <div class="life-box"><span class="life-label">HULL</span><span class="life-num" id="vex-life">20</span>
+        <div class="life-track"><div class="life-fill vex-fill" id="vex-life-fill"></div></div></div>
+    </header>
+
+    <div id="lanes"></div>
+
+    <div id="mid-bar">
+      <div id="round-box">Round <b id="round-num">1</b></div>
+      <div id="log" aria-live="polite"></div>
+      <div id="wind-box" title="Wind pays card costs">Wind <span id="wind-pips"></span></div>
+      <button id="end-turn-btn" class="big-btn small">End turn ⏎</button>
+    </div>
+
+    <footer id="you-bar" class="captain-bar">
+      <div class="life-box"><span class="life-label">YOUR HULL</span><span class="life-num" id="you-life">20</span>
+        <div class="life-track"><div class="life-fill you-fill" id="you-life-fill"></div></div></div>
+      <div id="hand"></div>
+      <div class="deck-box"><div class="deck-pile" id="deck-pile"><span style="color:#ff6b57">▲</span><span style="color:#ffc53d">◆</span><span style="color:#2ec4b6">●</span></div><div id="deck-count"></div>
+        <button id="help-btn" class="mini-btn" title="How to play (H)">? Rules</button>
+        <button id="mute-btn" class="mini-btn" title="Mute (M)">♪ Sound</button></div>
+    </footer>
+  </section>
+
+  <!-- Win / loss screen -->
+  <section id="end-screen" class="screen hidden">
+    <div id="end-kites" aria-hidden="true"></div>
+    <h1 id="end-title">VICTORY</h1>
+    <p id="end-line" class="tagline"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn" class="big-btn">↻ &nbsp;Sail again</button>
+    <button id="title-btn" class="big-btn ghost">Back to title</button>
+  </section>
+
+  <div id="help-overlay" class="hidden">
+    <div class="help-card">
+      <h2>How the duel works</h2>
+      <div class="suit-legend" id="help-legend"></div>
+      <ul>
+        <li>Spend <b>Wind</b> to play cards into three lanes (max 3 a side). Then end your turn.</li>
+        <li>Vex plays next — her hand and intent are shown, so counter her plan.</li>
+        <li>All three lanes <b>clash</b>: higher total deals the margin (max 5) to the loser's hull.
+            Losing cards blow away; winning cards wear down by 1 power.</li>
+        <li><b>Resonance:</b> a suit pair +2, a triple +5. <b>Full Sky:</b> three suits in a lane +3.
+            <b>Counter:</b> ▲ beats ●, ● beats ◆, ◆ beats ■, ■ beats ▲, for +2.</li>
+        <li>First hull to 0 loses the harbour. Keys: 1–6, A/S/D, Space, M, H.</li>
+      </ul>
+      <button id="help-close" class="big-btn small">Back to the duel</button>
+    </div>
+  </div>
+  <div id="floaters" aria-hidden="true"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
