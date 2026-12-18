@@ -44,9 +44,32 @@ function preflight(): { gameFiles: number; screenshots: number } {
       throw new Error(`screenshots/${shot} is ${bytes} bytes, over the 256 KiB cap`);
     }
   }
-  const countFiles = (dir: string): number => readdirSync(dir, { withFileTypes: true })
-    .reduce((n, entry) => n + (entry.isDirectory() ? countFiles(join(dir, entry.name)) : 1), 0);
-  return { gameFiles: countFiles(join(repoRoot, 'game')), screenshots: shots.length };
+  const indexBytes = statSync(indexHtml).size;
+  if (indexBytes > 1048576) {
+    throw new Error(`game/index.html is ${indexBytes} bytes, over the 1 MiB cap`);
+  }
+  // Mirror the sealed gate's game/ caps locally: entry count and total
+  // bytes, so an oversized tree fails here instead of scoring 0 there.
+  const measure = (dir: string): { files: number; bytes: number } =>
+    readdirSync(dir, { withFileTypes: true }).reduce(
+      (acc, entry) => {
+        const child = join(dir, entry.name);
+        if (entry.isDirectory()) {
+          const sub = measure(child);
+          return { files: acc.files + sub.files, bytes: acc.bytes + sub.bytes };
+        }
+        return { files: acc.files + 1, bytes: acc.bytes + statSync(child).size };
+      },
+      { files: 0, bytes: 0 },
+    );
+  const game = measure(join(repoRoot, 'game'));
+  if (game.files > gateCaps.game_max_files!) {
+    throw new Error(`game/ holds ${game.files} files, over the ${gateCaps.game_max_files} cap`);
+  }
+  if (game.bytes > gateCaps.game_max_bytes!) {
+    throw new Error(`game/ is ${game.bytes} bytes, over the ${gateCaps.game_max_bytes} cap`);
+  }
+  return { gameFiles: game.files, screenshots: shots.length };
 }
 
 const summary = preflight();
